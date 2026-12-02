@@ -618,9 +618,7 @@ function Testimonials() {
                   />
                 ))}
               </div>
-              <p className="mt-3 text-charcoal/70 leading-relaxed text-sm sm:text-base">
-                {t.text}
-              </p>
+              <p className="mt-3 text-charcoal/70 leading-relaxed text-sm sm:text-base">{t.text}</p>
             </div>
           ))}
         </div>
@@ -672,7 +670,6 @@ function QuoteForm({ onClose }: { onClose: () => void }) {
 
     onClose();
   };
-
 
   return (
     <form onSubmit={handleSubmit} className="grid gap-4">
@@ -783,24 +780,32 @@ function AutoQuotePopup() {
 
 const FAQS = [
   {
-    q: "What types of plywood do you offer?",
-    a: "We stock commercial MR-grade, BWP marine-grade and block boards in multiple thicknesses and sizes from trusted brands like Decobond 710, Greenply, CenturyPly and more.",
+    q: "Which is the best hardware shop in Vijayawada?",
+    a: "The best hardware shop in Vijayawada should offer quality furniture hardware, branded plywood, laminates, veneers, competitive pricing, reliable customer service and a wide selection of interior accessories.",
   },
   {
-    q: "Do your plywood products come with a warranty?",
-    a: "Yes. Our Decobond 710 range carries warranties from 15 years up to a lifetime warranty depending on the grade, and all stock is genuine authorised-dealer product.",
+    q: "Where can I find a hardware shop near me in Vijayawada?",
+    a: "Several hardware shops are located in Governor Peta, MG Road, Gopala Reddy Road and other commercial areas of Vijayawada. Customers can use Google Maps to compare nearby stores, product availability, reviews and opening hours.",
   },
   {
-    q: "Do you deliver and offer bulk pricing for contractors?",
-    a: "Absolutely. We provide on-time delivery across Vijayawada and special bulk pricing for builders, contractors and interior designers.",
+    q: "Which is a good plywood shop in Vijayawada?",
+    a: "A good plywood shop should offer reputable brands, different plywood grades, multiple thickness options, transparent pricing and expert guidance for residential and commercial interior projects.",
   },
   {
-    q: "Can I get samples before placing an order?",
-    a: "Yes, visit our showroom in Governor Peta or request a quote and our team will arrange laminate, veneer and finish samples for you.",
+    q: "Where can I find plywood and hardware under one roof in Vijayawada?",
+    a: "Multi-brand hardware and plywood showrooms in Vijayawada offer plywood, furniture fittings, decorative laminates, veneers, cabinet accessories and architectural hardware under one roof.",
   },
   {
-    q: "Which brands do you deal with?",
-    a: "We carry 100+ trusted brands across plywood, laminates, veneers and hardware — including Häfele, Hettich, Blum, Ebco, Mikasa and many more.",
+    q: "Where is Durga Hardware and Plywood located?",
+    a: "The showroom is located at 27/37/11, MG Road, Gopala Reddy Road, opposite Manorama Hotel, Governor Peta, Vijayawada, Andhra Pradesh – 520002.",
+  },
+  {
+    q: "Where can I compare local laminate suppliers on brand selection, pricing and availability?",
+    a: "Customers can visit multi-brand laminate dealers in Vijayawada to compare designs, finishes, thicknesses, brand selection, pricing and product availability before making a purchase.",
+  },
+  {
+    q: "Where can I find laminate dealers in Vijayawada that stock several reputable brands instead of just one?",
+    a: "Multi-brand laminate showrooms and interior material suppliers in Vijayawada typically offer products from different manufacturers, allowing customers to compare quality, designs, finishes and prices.",
   },
 ];
 

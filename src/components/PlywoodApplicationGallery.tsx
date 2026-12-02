@@ -54,8 +54,8 @@ export function PlywoodApplicationGallery() {
             Plywood Application Gallery
           </h2>
           <p className="mt-5 text-muted-foreground leading-relaxed">
-            See how each plywood type looks once it is installed in a real home — from kitchens
-            and wardrobes to doors, panelling and curved furniture.
+            See how each plywood type looks once it is installed in a real home — from kitchens and
+            wardrobes to doors, panelling and curved furniture.
           </p>
         </div>
 

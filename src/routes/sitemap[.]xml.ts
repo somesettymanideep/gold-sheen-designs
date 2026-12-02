@@ -24,6 +24,12 @@ export const Route = createFileRoute("/sitemap.xml")({
             changefreq: "weekly" as const,
             priority: "0.8",
           })),
+          { path: "/blog/", changefreq: "weekly", priority: "0.8" },
+          ...BLOG_POSTS.map((p) => ({
+            path: `/blog/${p.slug}/`,
+            changefreq: "monthly" as const,
+            priority: "0.7",
+          })),
           { path: "/contact/", changefreq: "monthly", priority: "0.7" },
         ];
 

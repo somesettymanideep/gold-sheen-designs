@@ -195,7 +195,6 @@ function ContactPage() {
             </div>
           </form>
 
-
           <aside className="lg:col-span-2 space-y-6">
             <div className="bg-charcoal text-white rounded-3xl p-8 shadow-elevated">
               <div className="flex items-center gap-3">

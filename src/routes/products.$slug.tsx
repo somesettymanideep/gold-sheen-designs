@@ -21,11 +21,6 @@ import { VeneerProductSlider, VENEER_GALLERY } from "@/components/VeneerProductS
 import { KitchenProductSlider, KITCHEN_GALLERY } from "@/components/KitchenProductSlider";
 import { DoorProductSlider, DOOR_GALLERY } from "@/components/DoorProductSlider";
 
-
-
-
-
-
 const BASE_URL = "https://durgahardwareandplywood.com";
 
 // Per-category keyword-targeted SEO config
@@ -78,10 +73,7 @@ export const CATEGORY_SEO: Record<
 };
 
 // Indicative INR price ranges per category (for AggregateOffer rich results)
-export const CATEGORY_PRICES: Record<
-  string,
-  { low: number; high: number; count: number }
-> = {
+export const CATEGORY_PRICES: Record<string, { low: number; high: number; count: number }> = {
   plywood: { low: 1200, high: 4500, count: 40 },
   laminates: { low: 800, high: 3500, count: 60 },
   hardware: { low: 150, high: 9000, count: 120 },
@@ -131,7 +123,12 @@ export const Route = createFileRoute("/products/$slug")({
                 "@type": "BreadcrumbList",
                 itemListElement: [
                   { "@type": "ListItem", position: 1, name: "Home", item: `${BASE_URL}/` },
-                  { "@type": "ListItem", position: 2, name: "Products", item: `${BASE_URL}/products/` },
+                  {
+                    "@type": "ListItem",
+                    position: 2,
+                    name: "Products",
+                    item: `${BASE_URL}/products/`,
+                  },
                   { "@type": "ListItem", position: 3, name: cat.title, item: url },
                 ],
               }),
@@ -247,295 +244,291 @@ function ProductDetailPage() {
           className="py-[30px]"
         />
 
-      {/* Hero / overview */}
-      <section className="py-[30px] bg-cream">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 items-center">
-            <div className="relative">
-              <div className="absolute -top-5 -left-5 w-28 h-28 rounded-2xl gradient-gold opacity-20" />
-              {slug === "plywood" ? (
-                <PlywoodProductSlider />
-              ) : slug === "hardware" ? (
-                <HardwareProductSlider />
-              ) : slug === "veneers" ? (
-                <VeneerProductSlider />
-              ) : slug === "modular-kitchens" ? (
-                <KitchenProductSlider />
-              ) : slug === "profile-doors" ? (
-                <DoorProductSlider />
+        {/* Hero / overview */}
+        <section className="py-[30px] bg-cream">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 items-center">
+              <div className="relative">
+                <div className="absolute -top-5 -left-5 w-28 h-28 rounded-2xl gradient-gold opacity-20" />
+                {slug === "plywood" ? (
+                  <PlywoodProductSlider />
+                ) : slug === "hardware" ? (
+                  <HardwareProductSlider />
+                ) : slug === "veneers" ? (
+                  <VeneerProductSlider />
+                ) : slug === "modular-kitchens" ? (
+                  <KitchenProductSlider />
+                ) : slug === "profile-doors" ? (
+                  <DoorProductSlider />
+                ) : (
+                  <div className="relative overflow-hidden rounded-2xl shadow-elevated bg-background">
+                    <img
+                      src={img}
+                      alt={seo?.h1 ?? `${cat.title} — Durga Hardware and Plywood, Vijayawada`}
+                      width={800}
+                      height={460}
+                      loading="lazy"
+                      className="w-full h-[460px] object-cover"
+                    />
+                  </div>
+                )}
+              </div>
+              <div>
+                <span className="eyebrow">Product</span>
+                <h2 className="mt-3 font-display text-2xl sm:text-3xl font-bold text-charcoal">
+                  {cat.title}
+                </h2>
+                <p className="mt-5 text-muted-foreground leading-relaxed">{detail.description}</p>
 
-
-              ) : (
-                <div className="relative overflow-hidden rounded-2xl shadow-elevated bg-background">
-                  <img
-                    src={img}
-                    alt={seo?.h1 ?? `${cat.title} — Durga Hardware and Plywood, Vijayawada`}
-                    width={800}
-                    height={460}
-                    loading="lazy"
-                    className="w-full h-[460px] object-cover"
-                  />
+                <div className="mt-10 flex flex-wrap gap-3">
+                  <a
+                    href={SITE.phoneHref}
+                    className="inline-flex items-center gap-2 rounded-full gradient-gold px-6 py-3 text-sm font-semibold text-white shadow-gold"
+                  >
+                    <Phone className="h-4 w-4" /> Inquire Now
+                  </a>
+                  <a
+                    href={SITE.whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full border border-charcoal px-6 py-3 text-sm font-semibold text-charcoal hover:bg-charcoal hover:text-white transition"
+                  >
+                    <MessageCircle className="h-4 w-4" /> WhatsApp
+                  </a>
                 </div>
-              )}
-
-
-            </div>
-            <div>
-              <span className="eyebrow">Product</span>
-              <h2 className="mt-3 font-display text-2xl sm:text-3xl font-bold text-charcoal">{cat.title}</h2>
-              <p className="mt-5 text-muted-foreground leading-relaxed">{detail.description}</p>
-
-              <div className="mt-10 flex flex-wrap gap-3">
-                <a
-                  href={SITE.phoneHref}
-                  className="inline-flex items-center gap-2 rounded-full gradient-gold px-6 py-3 text-sm font-semibold text-white shadow-gold"
-                >
-                  <Phone className="h-4 w-4" /> Inquire Now
-                </a>
-                <a
-                  href={SITE.whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-charcoal px-6 py-3 text-sm font-semibold text-charcoal hover:bg-charcoal hover:text-white transition"
-                >
-                  <MessageCircle className="h-4 w-4" /> WhatsApp
-                </a>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Features + Specs */}
-      <section className="py-[30px] bg-cream">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid gap-12 lg:grid-cols-2 lg:gap-16">
-          <div>
-            <h2 className="font-display text-3xl font-bold text-charcoal">Key Features</h2>
-            <ul className="mt-8 grid gap-3">
-              {detail.features.map((f) => (
-                <li key={f} className="flex items-start gap-3 text-charcoal">
-                  <CheckCircle2 className="h-5 w-5 text-gold shrink-0 mt-0.5" />
-                  {f}
-                </li>
-              ))}
-            </ul>
-
-            <h3 className="mt-10 font-display text-xl font-bold text-charcoal">Why It Stands Out</h3>
-            <ul className="mt-5 grid gap-3">
-              {detail.highlights.map((h) => (
-                <li key={h} className="flex items-start gap-3 text-sm text-muted-foreground">
-                  <ArrowRight className="h-4 w-4 text-gold shrink-0 mt-0.5" />
-                  {h}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h2 className="font-display text-3xl font-bold text-charcoal">Specifications</h2>
-            <dl className="mt-8 divide-y divide-charcoal/10 rounded-2xl border border-charcoal/10 overflow-hidden">
-              {detail.specs.map((s) => (
-                <div key={s.label} className="flex justify-between gap-4 px-6 py-4">
-                  <dt className="text-sm font-semibold text-charcoal">{s.label}</dt>
-                  <dd className="text-sm text-muted-foreground text-right">{s.value}</dd>
-                </div>
-              ))}
-            </dl>
-
-            <h3 className="mt-10 font-display text-xl font-bold text-charcoal">Available Brands</h3>
-            <div className="mt-5 flex flex-wrap gap-2">
-              {detail.brands.map((b) => (
-                <span
-                  key={b}
-                  className="rounded-full border border-charcoal/15 bg-secondary px-4 py-2 text-xs font-semibold text-white"
-                >
-                  {b}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Plywood types guide */}
-      {slug === "plywood" && <PlywoodTypesGuide />}
-
-      {/* Plywood real home application gallery */}
-      {slug === "plywood" && <PlywoodApplicationGallery />}
-
-      {/* Hardware real home application gallery */}
-      {slug === "hardware" && (
+        {/* Features + Specs */}
         <section className="py-[30px] bg-cream">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-3xl mx-auto">
-              <span className="eyebrow">Applications</span>
-              <h2 className="mt-4 font-display text-3xl sm:text-4xl font-bold text-charcoal">
-                Hardware Applications at Home
-              </h2>
-              <p className="mt-5 text-muted-foreground leading-relaxed">
-                See where each type of hardware is used across kitchens, wardrobes, doors,
-                bathrooms and furniture.
-              </p>
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid gap-12 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <h2 className="font-display text-3xl font-bold text-charcoal">Key Features</h2>
+              <ul className="mt-8 grid gap-3">
+                {detail.features.map((f) => (
+                  <li key={f} className="flex items-start gap-3 text-charcoal">
+                    <CheckCircle2 className="h-5 w-5 text-gold shrink-0 mt-0.5" />
+                    {f}
+                  </li>
+                ))}
+              </ul>
+
+              <h3 className="mt-10 font-display text-xl font-bold text-charcoal">
+                Why It Stands Out
+              </h3>
+              <ul className="mt-5 grid gap-3">
+                {detail.highlights.map((h) => (
+                  <li key={h} className="flex items-start gap-3 text-sm text-muted-foreground">
+                    <ArrowRight className="h-4 w-4 text-gold shrink-0 mt-0.5" />
+                    {h}
+                  </li>
+                ))}
+              </ul>
             </div>
-            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {HARDWARE_GALLERY.map((g) => (
-                <div
-                  key={g.place}
-                  className="group overflow-hidden rounded-2xl bg-background shadow-soft hover:shadow-elevated transition duration-500"
-                >
-                  <div className="relative aspect-[4/3] overflow-hidden">
-                    <img
-                      src={g.img}
-                      alt={`${g.type} — ${g.place} | Best hardware shop in Vijayawada`}
-                      loading="lazy"
-                      className="h-full w-full object-cover group-hover:scale-105 transition duration-700"
-                    />
-                    <span className="absolute left-4 top-4 rounded-full bg-secondary px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">
-                      {g.type}
-                    </span>
+
+            <div>
+              <h2 className="font-display text-3xl font-bold text-charcoal">Specifications</h2>
+              <dl className="mt-8 divide-y divide-charcoal/10 rounded-2xl border border-charcoal/10 overflow-hidden">
+                {detail.specs.map((s) => (
+                  <div key={s.label} className="flex justify-between gap-4 px-6 py-4">
+                    <dt className="text-sm font-semibold text-charcoal">{s.label}</dt>
+                    <dd className="text-sm text-muted-foreground text-right">{s.value}</dd>
                   </div>
-                  <div className="p-5">
-                    <h3 className="font-display text-lg font-bold text-charcoal">{g.place}</h3>
-                    <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{g.note}</p>
-                  </div>
-                </div>
-              ))}
+                ))}
+              </dl>
+
+              <h3 className="mt-10 font-display text-xl font-bold text-charcoal">
+                Available Brands
+              </h3>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {detail.brands.map((b) => (
+                  <span
+                    key={b}
+                    className="rounded-full border border-charcoal/15 bg-secondary px-4 py-2 text-xs font-semibold text-white"
+                  >
+                    {b}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
         </section>
-      )}
 
-      {/* Veneer real home application gallery */}
-      {slug === "veneers" && (
-        <section className="py-[30px] bg-cream">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-3xl mx-auto">
-              <span className="eyebrow">Applications</span>
-              <h2 className="mt-4 font-display text-3xl sm:text-4xl font-bold text-charcoal">
-                Veneer Applications at Home
-              </h2>
-              <p className="mt-5 text-muted-foreground leading-relaxed">
-                See how teak, oak, walnut, maple and burl veneers are used across living
-                rooms, wardrobes, doors and ceilings.
-              </p>
-            </div>
-            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {VENEER_GALLERY.map((g) => (
-                <div
-                  key={g.place}
-                  className="group overflow-hidden rounded-2xl bg-background shadow-soft hover:shadow-elevated transition duration-500"
-                >
-                  <div className="relative aspect-[4/3] overflow-hidden">
-                    <img
-                      src={g.img}
-                      alt={`${g.type} — ${g.place} | Best veneer shops in Vijayawada`}
-                      loading="lazy"
-                      className="h-full w-full object-cover group-hover:scale-105 transition duration-700"
-                    />
-                    <span className="absolute left-4 top-4 rounded-full bg-secondary px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">
-                      {g.type}
-                    </span>
+        {/* Plywood types guide */}
+        {slug === "plywood" && <PlywoodTypesGuide />}
+
+        {/* Plywood real home application gallery */}
+        {slug === "plywood" && <PlywoodApplicationGallery />}
+
+        {/* Hardware real home application gallery */}
+        {slug === "hardware" && (
+          <section className="py-[30px] bg-cream">
+            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+              <div className="text-center max-w-3xl mx-auto">
+                <span className="eyebrow">Applications</span>
+                <h2 className="mt-4 font-display text-3xl sm:text-4xl font-bold text-charcoal">
+                  Hardware Applications at Home
+                </h2>
+                <p className="mt-5 text-muted-foreground leading-relaxed">
+                  See where each type of hardware is used across kitchens, wardrobes, doors,
+                  bathrooms and furniture.
+                </p>
+              </div>
+              <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {HARDWARE_GALLERY.map((g) => (
+                  <div
+                    key={g.place}
+                    className="group overflow-hidden rounded-2xl bg-background shadow-soft hover:shadow-elevated transition duration-500"
+                  >
+                    <div className="relative aspect-[4/3] overflow-hidden">
+                      <img
+                        src={g.img}
+                        alt={`${g.type} — ${g.place} | Best hardware shop in Vijayawada`}
+                        loading="lazy"
+                        className="h-full w-full object-cover group-hover:scale-105 transition duration-700"
+                      />
+                      <span className="absolute left-4 top-4 rounded-full bg-secondary px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">
+                        {g.type}
+                      </span>
+                    </div>
+                    <div className="p-5">
+                      <h3 className="font-display text-lg font-bold text-charcoal">{g.place}</h3>
+                      <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{g.note}</p>
+                    </div>
                   </div>
-                  <div className="p-5">
-                    <h3 className="font-display text-lg font-bold text-charcoal">{g.place}</h3>
-                    <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{g.note}</p>
-                  </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
-          </div>
-        </section>
-      )}
+          </section>
+        )}
 
-
-
-
-      {/* Modular kitchen accessories application gallery */}
-      {slug === "modular-kitchens" && (
-        <section className="py-[30px] bg-cream">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-3xl mx-auto">
-              <span className="eyebrow">Applications</span>
-              <h2 className="mt-4 font-display text-3xl sm:text-4xl font-bold text-charcoal">
-                Modular Kitchen Accessories at Home
-              </h2>
-              <p className="mt-5 text-muted-foreground leading-relaxed">
-                See how pull-outs, corner solutions, tall units, dish racks and soft-close
-                drawer systems make everyday kitchen work easier.
-              </p>
-            </div>
-            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {KITCHEN_GALLERY.map((g) => (
-                <div
-                  key={g.place}
-                  className="group overflow-hidden rounded-2xl bg-background shadow-soft hover:shadow-elevated transition duration-500"
-                >
-                  <div className="relative aspect-[4/3] overflow-hidden">
-                    <img
-                      src={g.img}
-                      alt={`${g.type} — ${g.place} | Best modular kitchen accessories shop in Vijayawada`}
-                      loading="lazy"
-                      className="h-full w-full object-cover group-hover:scale-105 transition duration-700"
-                    />
-                    <span className="absolute left-4 top-4 rounded-full bg-secondary px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">
-                      {g.type}
-                    </span>
+        {/* Veneer real home application gallery */}
+        {slug === "veneers" && (
+          <section className="py-[30px] bg-cream">
+            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+              <div className="text-center max-w-3xl mx-auto">
+                <span className="eyebrow">Applications</span>
+                <h2 className="mt-4 font-display text-3xl sm:text-4xl font-bold text-charcoal">
+                  Veneer Applications at Home
+                </h2>
+                <p className="mt-5 text-muted-foreground leading-relaxed">
+                  See how teak, oak, walnut, maple and burl veneers are used across living rooms,
+                  wardrobes, doors and ceilings.
+                </p>
+              </div>
+              <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {VENEER_GALLERY.map((g) => (
+                  <div
+                    key={g.place}
+                    className="group overflow-hidden rounded-2xl bg-background shadow-soft hover:shadow-elevated transition duration-500"
+                  >
+                    <div className="relative aspect-[4/3] overflow-hidden">
+                      <img
+                        src={g.img}
+                        alt={`${g.type} — ${g.place} | Best veneer shops in Vijayawada`}
+                        loading="lazy"
+                        className="h-full w-full object-cover group-hover:scale-105 transition duration-700"
+                      />
+                      <span className="absolute left-4 top-4 rounded-full bg-secondary px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">
+                        {g.type}
+                      </span>
+                    </div>
+                    <div className="p-5">
+                      <h3 className="font-display text-lg font-bold text-charcoal">{g.place}</h3>
+                      <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{g.note}</p>
+                    </div>
                   </div>
-                  <div className="p-5">
-                    <h3 className="font-display text-lg font-bold text-charcoal">{g.place}</h3>
-                    <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{g.note}</p>
-                  </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
-          </div>
-        </section>
-      )}
+          </section>
+        )}
 
-      {/* Profile doors application gallery */}
-      {slug === "profile-doors" && (
-        <section className="py-[30px] bg-cream">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-3xl mx-auto">
-              <span className="eyebrow">Applications</span>
-              <h2 className="mt-4 font-display text-3xl sm:text-4xl font-bold text-charcoal">
-                Profile Door Applications at Home
-              </h2>
-              <p className="mt-5 text-muted-foreground leading-relaxed">
-                See how designer, flush, WPC, sliding and carved profile doors are used across
-                entrances, bedrooms, bathrooms, wardrobes and pooja rooms.
-              </p>
-            </div>
-            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {DOOR_GALLERY.map((g) => (
-                <div
-                  key={g.place}
-                  className="group overflow-hidden rounded-2xl bg-background shadow-soft hover:shadow-elevated transition duration-500"
-                >
-                  <div className="relative aspect-[4/3] overflow-hidden">
-                    <img
-                      src={g.img}
-                      alt={`${g.type} — ${g.place} | Best profile doors shop in Vijayawada`}
-                      loading="lazy"
-                      className="h-full w-full object-cover group-hover:scale-105 transition duration-700"
-                    />
-                    <span className="absolute left-4 top-4 rounded-full bg-secondary px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">
-                      {g.type}
-                    </span>
+        {/* Modular kitchen accessories application gallery */}
+        {slug === "modular-kitchens" && (
+          <section className="py-[30px] bg-cream">
+            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+              <div className="text-center max-w-3xl mx-auto">
+                <span className="eyebrow">Applications</span>
+                <h2 className="mt-4 font-display text-3xl sm:text-4xl font-bold text-charcoal">
+                  Modular Kitchen Accessories at Home
+                </h2>
+                <p className="mt-5 text-muted-foreground leading-relaxed">
+                  See how pull-outs, corner solutions, tall units, dish racks and soft-close drawer
+                  systems make everyday kitchen work easier.
+                </p>
+              </div>
+              <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {KITCHEN_GALLERY.map((g) => (
+                  <div
+                    key={g.place}
+                    className="group overflow-hidden rounded-2xl bg-background shadow-soft hover:shadow-elevated transition duration-500"
+                  >
+                    <div className="relative aspect-[4/3] overflow-hidden">
+                      <img
+                        src={g.img}
+                        alt={`${g.type} — ${g.place} | Best modular kitchen accessories shop in Vijayawada`}
+                        loading="lazy"
+                        className="h-full w-full object-cover group-hover:scale-105 transition duration-700"
+                      />
+                      <span className="absolute left-4 top-4 rounded-full bg-secondary px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">
+                        {g.type}
+                      </span>
+                    </div>
+                    <div className="p-5">
+                      <h3 className="font-display text-lg font-bold text-charcoal">{g.place}</h3>
+                      <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{g.note}</p>
+                    </div>
                   </div>
-                  <div className="p-5">
-                    <h3 className="font-display text-lg font-bold text-charcoal">{g.place}</h3>
-                    <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{g.note}</p>
-                  </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
-          </div>
-        </section>
-      )}
+          </section>
+        )}
 
-
-
+        {/* Profile doors application gallery */}
+        {slug === "profile-doors" && (
+          <section className="py-[30px] bg-cream">
+            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+              <div className="text-center max-w-3xl mx-auto">
+                <span className="eyebrow">Applications</span>
+                <h2 className="mt-4 font-display text-3xl sm:text-4xl font-bold text-charcoal">
+                  Profile Door Applications at Home
+                </h2>
+                <p className="mt-5 text-muted-foreground leading-relaxed">
+                  See how designer, flush, WPC, sliding and carved profile doors are used across
+                  entrances, bedrooms, bathrooms, wardrobes and pooja rooms.
+                </p>
+              </div>
+              <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {DOOR_GALLERY.map((g) => (
+                  <div
+                    key={g.place}
+                    className="group overflow-hidden rounded-2xl bg-background shadow-soft hover:shadow-elevated transition duration-500"
+                  >
+                    <div className="relative aspect-[4/3] overflow-hidden">
+                      <img
+                        src={g.img}
+                        alt={`${g.type} — ${g.place} | Best profile doors shop in Vijayawada`}
+                        loading="lazy"
+                        className="h-full w-full object-cover group-hover:scale-105 transition duration-700"
+                      />
+                      <span className="absolute left-4 top-4 rounded-full bg-secondary px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">
+                        {g.type}
+                      </span>
+                    </div>
+                    <div className="p-5">
+                      <h3 className="font-display text-lg font-bold text-charcoal">{g.place}</h3>
+                      <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{g.note}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* Plywood brands & grades */}
         {slug === "plywood" &&

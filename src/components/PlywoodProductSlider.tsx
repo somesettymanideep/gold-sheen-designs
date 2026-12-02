@@ -14,7 +14,9 @@ const SLIDES = [
 ];
 
 export function PlywoodProductSlider() {
-  const { emblaRef, emblaApi, selected, scrollTo, pauseHandlers } = useAutoplayEmbla({ interval: 4000 });
+  const { emblaRef, emblaApi, selected, scrollTo, pauseHandlers } = useAutoplayEmbla({
+    interval: 4000,
+  });
 
   return (
     <div

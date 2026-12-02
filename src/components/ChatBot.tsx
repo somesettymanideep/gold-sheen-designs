@@ -53,11 +53,7 @@ function productAnswer(slug: string): Msg {
   return {
     from: "bot",
     text,
-    actions: [
-      { label: `View ${title} page`, href: `/products/${slug}` },
-      WHATSAPP,
-      CALL,
-    ],
+    actions: [{ label: `View ${title} page`, href: `/products/${slug}` }, WHATSAPP, CALL],
   };
 }
 
@@ -138,10 +134,7 @@ function keyedReply(key: string): Msg | null {
       return {
         from: "bot",
         text: "Kitchen accessories in stock: pull-out baskets, cutlery trays, corner solutions (magic & carousel), tall pantry units, bottle pull-outs, waste bins, soft-close hinges and telescopic channels — from Hettich, Häfele, Blum, Kesseböhmer and Ebco.",
-        actions: [
-          { label: "Modular kitchens page", href: "/products/modular-kitchens" },
-          WHATSAPP,
-        ],
+        actions: [{ label: "Modular kitchens page", href: "/products/modular-kitchens" }, WHATSAPP],
       };
     case "kitchen-layouts":
       return {
@@ -198,9 +191,17 @@ function keyedReply(key: string): Msg | null {
         actions: [MAP, CALL],
       };
     case "call":
-      return { from: "bot", text: `Call us on ${SITE.phone} during store hours — we answer quickly.`, actions: [CALL, WHATSAPP] };
+      return {
+        from: "bot",
+        text: `Call us on ${SITE.phone} during store hours — we answer quickly.`,
+        actions: [CALL, WHATSAPP],
+      };
     case "whatsapp":
-      return { from: "bot", text: "Tap below to message us on WhatsApp with your requirement — photos and sizes help us quote faster.", actions: [WHATSAPP] };
+      return {
+        from: "bot",
+        text: "Tap below to message us on WhatsApp with your requirement — photos and sizes help us quote faster.",
+        actions: [WHATSAPP],
+      };
     case "quote":
       return {
         from: "bot",
@@ -227,7 +228,10 @@ function freeTextReply(q: string): Msg {
   if (/(quote|price|cost|rate|estimate|budget)/.test(t)) return keyedReply("quote")!;
   if (/(call|contact|talk|phone|whatsapp|number)/.test(t)) return keyedReply("call")!;
   if (/^(hi|hello|hey|namaste)/.test(t))
-    return { from: "bot", text: "Hello! I'm Durga Assist. Pick a topic below or ask me about plywood, laminates, hardware, kitchens, doors, timings or pricing." };
+    return {
+      from: "bot",
+      text: "Hello! I'm Durga Assist. Pick a topic below or ask me about plywood, laminates, hardware, kitchens, doors, timings or pricing.",
+    };
   return {
     from: "bot",
     text: `I can help with our six product categories, brands, store timings, location and quotes. For anything specific, call ${SITE.phone}.`,
@@ -252,9 +256,7 @@ export function ChatBot() {
   const orbRef = useRef<HTMLDivElement>(null);
   const pupilRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
-  const sessionRef = useRef<string>(
-    `chat-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-  );
+  const sessionRef = useRef<string>(`chat-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`);
 
   // Save the running transcript to the admin panel store once the visitor
   // has actually interacted (more than the greeting message).
@@ -271,7 +273,6 @@ export function ChatBot() {
       phone: firstPhone?.replace(/\s+/g, "") ?? undefined,
     });
   }, [msgs]);
-
 
   // Cursor interaction: orb leans toward the pointer and its eye follows it.
   useEffect(() => {
@@ -318,7 +319,6 @@ export function ChatBot() {
       window.clearInterval(cycle);
     };
   }, [open, tipDismissed]);
-
 
   const push = (userText: string, botMsg: Msg) => {
     setMsgs((m) => [...m, { from: "user", text: userText }]);
@@ -378,14 +378,23 @@ export function ChatBot() {
                 <ArrowLeft className="h-4 w-4" />
               </button>
             )}
-            <button onClick={() => setOpen(false)} aria-label="Close chat" className="text-white/70 hover:text-gold">
+            <button
+              onClick={() => setOpen(false)}
+              aria-label="Close chat"
+              className="text-white/70 hover:text-gold"
+            >
               <X className="h-4 w-4" />
             </button>
           </div>
 
           <div ref={listRef} className="max-h-72 space-y-3 overflow-y-auto bg-cream px-4 py-4">
             {msgs.map((m, i) => (
-              <div key={i} className={m.from === "user" ? "flex justify-end" : "flex flex-col items-start gap-2"}>
+              <div
+                key={i}
+                className={
+                  m.from === "user" ? "flex justify-end" : "flex flex-col items-start gap-2"
+                }
+              >
                 <p
                   className={
                     m.from === "user"
@@ -497,8 +506,10 @@ export function ChatBot() {
         </div>
       )}
 
-      <div ref={orbRef} className="transition-transform duration-300 ease-out will-change-transform">
-
+      <div
+        ref={orbRef}
+        className="transition-transform duration-300 ease-out will-change-transform"
+      >
         <button
           onClick={() => setOpen((o) => !o)}
           aria-label={open ? "Close chat assistant" : "Open chat assistant"}
@@ -506,7 +517,10 @@ export function ChatBot() {
         >
           <span className="absolute inset-0 rounded-full bg-gold/25 animate-ping" />
           <span className="relative grid h-7 w-7 place-items-center rounded-full bg-white">
-            <span ref={pupilRef} className="h-3 w-3 rounded-full bg-charcoal transition-transform duration-150 ease-out" />
+            <span
+              ref={pupilRef}
+              className="h-3 w-3 rounded-full bg-charcoal transition-transform duration-150 ease-out"
+            />
           </span>
         </button>
       </div>

@@ -6,7 +6,6 @@ import {
   MapPin,
   Phone,
   MessageSquare,
-  ChevronRight,
   CheckCircle2,
 } from "lucide-react";
 import { PageLayout } from "@/components/PageLayout";
@@ -22,10 +21,11 @@ import {
 export const Route = createFileRoute("/blog/$slug")({
   head: ({ params }) => {
     const post = BLOG_POSTS.find((p) => p.slug === params.slug);
-    const title = post
-      ? `${post.title} — Durga Hardware and Plywood`
-      : "Blog — Durga Hardware and Plywood";
+    const title =
+      post?.metaTitle ??
+      (post ? `${post.title} — Durga Hardware and Plywood` : "Blog — Durga Hardware and Plywood");
     const desc =
+      post?.metaDescription ??
       post?.excerpt ??
       "Read the latest interior and materials guides on Durga Hardware and Plywood.";
     const img = post?.image;
@@ -35,6 +35,7 @@ export const Route = createFileRoute("/blog/$slug")({
       meta: [
         { title },
         { name: "description", content: desc },
+        ...(post?.keywords ? [{ name: "keywords", content: post.keywords }] : []),
         { property: "og:title", content: title },
         { property: "og:description", content: desc },
         { property: "og:type", content: "article" },
@@ -87,13 +88,40 @@ export const Route = createFileRoute("/blog/$slug")({
 
 function formatText(text: string) {
   if (!text) return "";
-  const parts = text.split(/(\*\*.*?\*\*)/g);
+  const tokenRegex = /(\*\*.*?\*\*|\[[^\]]+\]\([^)]+\))/g;
+  const parts = text.split(tokenRegex);
   return parts.map((part, idx) => {
     if (part.startsWith("**") && part.endsWith("**")) {
       return (
         <strong key={idx} className="font-semibold text-charcoal">
           {part.slice(2, -2)}
         </strong>
+      );
+    }
+    const linkMatch = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (linkMatch) {
+      const [, label, href] = linkMatch;
+      if (href.startsWith("/")) {
+        return (
+          <Link
+            key={idx}
+            to={href}
+            className="font-medium text-primary underline decoration-gold/60 underline-offset-4 hover:text-charcoal transition-colors"
+          >
+            {label}
+          </Link>
+        );
+      }
+      return (
+        <a
+          key={idx}
+          href={href}
+          target={href.startsWith("http") ? "_blank" : undefined}
+          rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+          className="font-medium text-primary underline decoration-gold/60 underline-offset-4 hover:text-charcoal transition-colors"
+        >
+          {label}
+        </a>
       );
     }
     return part;
@@ -148,8 +176,12 @@ function BlogDetailsPage() {
             {/* Left Content column */}
             <article className="lg:col-span-8">
               {/* Featured Image */}
-              <div className="overflow-hidden rounded-2xl border border-border shadow-soft mb-10 max-h-[500px]">
-                <img src={post.image} alt={post.title} className="w-full h-full object-cover" />
+              <div className="overflow-hidden rounded-2xl border border-border shadow-soft mb-10 bg-white">
+                <img
+                  src={post.image}
+                  alt={post.title}
+                  className="w-full max-h-[620px] object-contain mx-auto"
+                />
               </div>
 
               {/* Parsed Blog Content Sections */}
@@ -202,6 +234,48 @@ function BlogDetailsPage() {
                             </li>
                           ))}
                         </ul>
+                      );
+                    case "table":
+                      return (
+                        <div
+                          key={sIdx}
+                          className="my-8 overflow-x-auto rounded-2xl border border-border shadow-soft"
+                        >
+                          <table className="w-full text-left border-collapse text-sm sm:text-base">
+                            {section.headers && section.headers.length > 0 && (
+                              <thead>
+                                <tr className="bg-cream border-b border-border">
+                                  {section.headers.map((header, hIdx) => (
+                                    <th
+                                      key={hIdx}
+                                      className="px-5 py-3.5 font-display font-bold text-charcoal"
+                                    >
+                                      {header}
+                                    </th>
+                                  ))}
+                                </tr>
+                              </thead>
+                            )}
+                            <tbody className="divide-y divide-border bg-white">
+                              {section.rows?.map((row, rIdx) => (
+                                <tr key={rIdx} className="hover:bg-cream/35 transition-colors">
+                                  {row.map((cell, cIdx) => (
+                                    <td
+                                      key={cIdx}
+                                      className={`px-5 py-3.5 align-top ${
+                                        cIdx === 0
+                                          ? "font-semibold text-charcoal"
+                                          : "text-muted-foreground"
+                                      }`}
+                                    >
+                                      {formatText(cell)}
+                                    </td>
+                                  ))}
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
                       );
                     case "faq":
                       return (

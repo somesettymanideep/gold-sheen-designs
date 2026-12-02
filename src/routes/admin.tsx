@@ -373,8 +373,18 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
           {showAdvanced && (
             <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
               <FilterInput label="Name" value={fName} onChange={setFName} placeholder="e.g. Ravi" />
-              <FilterInput label="Phone" value={fPhone} onChange={setFPhone} placeholder="e.g. 98490" />
-              <FilterInput label="Email" value={fEmail} onChange={setFEmail} placeholder="e.g. gmail.com" />
+              <FilterInput
+                label="Phone"
+                value={fPhone}
+                onChange={setFPhone}
+                placeholder="e.g. 98490"
+              />
+              <FilterInput
+                label="Email"
+                value={fEmail}
+                onChange={setFEmail}
+                placeholder="e.g. gmail.com"
+              />
               <FilterInput label="From date" value={fFrom} onChange={setFFrom} type="date" />
               <FilterInput label="To date" value={fTo} onChange={setFTo} type="date" />
             </div>
@@ -397,7 +407,6 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
                 : "Try a different search term or reset the filters."}
             </p>
           </div>
-
         ) : (
           <div className="grid gap-4">
             {filtered.map((s) => (

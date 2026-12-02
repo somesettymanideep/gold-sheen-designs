@@ -141,7 +141,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           email: "durgahardwareandkitchen@gmail.com",
           address: {
             "@type": "PostalAddress",
-            streetAddress: "27/37/11 M.G. Road, Gopala Reddy Rd, Opposite Manorama Hotel, Governor Peta",
+            streetAddress:
+              "27/37/11 M.G. Road, Gopala Reddy Rd, Opposite Manorama Hotel, Governor Peta",
             addressLocality: "Vijayawada",
             addressRegion: "Andhra Pradesh",
             postalCode: "520002",

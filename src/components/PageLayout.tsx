@@ -22,11 +22,9 @@ export function PageLayout({ children }: { children: ReactNode }) {
       <SiteFooter />
       <FloatingActions />
       {chatOn && <ChatBot />}
-
     </div>
   );
 }
-
 
 export function PageHero({
   eyebrow,
