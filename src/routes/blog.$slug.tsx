@@ -29,13 +29,14 @@ export const Route = createFileRoute("/blog/$slug")({
       post?.excerpt ??
       "Read the latest interior and materials guides on Durga Hardware and Plywood.";
     const img = post?.image;
-    const url = `https://gold-sheen-designs.lovable.app/blog/${params.slug}`;
+    const url = post?.canonicalUrl ?? `https://durgahardwareandplywood.com/blog/${params.slug}/`;
 
     return {
       meta: [
         { title },
         { name: "description", content: desc },
         ...(post?.keywords ? [{ name: "keywords", content: post.keywords }] : []),
+        ...(post?.robots ? [{ name: "robots", content: post.robots }] : []),
         { property: "og:title", content: title },
         { property: "og:description", content: desc },
         { property: "og:type", content: "article" },
@@ -60,13 +61,13 @@ export const Route = createFileRoute("/blog/$slug")({
                     "@type": "ListItem",
                     position: 1,
                     name: "Home",
-                    item: "https://gold-sheen-designs.lovable.app/",
+                    item: "https://durgahardwareandplywood.com/",
                   },
                   {
                     "@type": "ListItem",
                     position: 2,
                     name: "Blog",
-                    item: "https://gold-sheen-designs.lovable.app/blog",
+                    item: "https://durgahardwareandplywood.com/blog/",
                   },
                   { "@type": "ListItem", position: 3, name: post.title, item: url },
                 ],
